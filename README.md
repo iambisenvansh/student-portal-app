@@ -1,6 +1,86 @@
-# Welcome to your Expo app 👋
+# Student Portal App — Frontend (React Native + Expo)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+This is the **frontend** for the _Student Portal System_ built using **React Native**, **Expo** and **React Navigation**.  
+The same codebase runs on **web** (Expo Web) and can be extended to Android/iOS.
+
+The app connects to a **Spring Boot + JWT** backend and supports **role-based dashboards** for:
+
+- **Student**
+- **Teacher**
+- **Admin**
+
+---
+
+## ✨ Features
+
+- 🔐 **JWT Authentication**
+  - Login with email & password
+  - Signup with validations (email, mobile, duplicate checks – handled via backend)
+- 👤 **Role-based UI**
+  - **Student**: sees rank list & available courses  
+  - **Teacher**: assign/update student points  
+  - **Admin**: create & view courses
+- 🌗 **Light / Dark Theme Toggle**
+  - Global theme switch via React Navigation theme + custom `ThemeToggle` component
+- 📊 **Rank List**
+  - Students sorted by points
+- 📚 **Courses**
+  - Admin adds courses  
+  - Students can view all available courses
+- 🧩 Clean architecture with separate folders for:
+  - `screens`, `navigation`, `api`, `store`, `components`
+
+---
+
+## 🧱 Tech Stack
+
+- **React Native** (via Expo)
+- **Expo** (CLI, Web)
+- **React Navigation** (Native Stack)
+- **Axios** for API calls
+- **Redux Toolkit** (optional / ready for extension)
+- **JavaScript (ES6+)**
+
+Backend (separate repo):
+
+- **Spring Boot**
+- **H2 / SQL Database**
+- **Spring Security + JWT**
+
+---
+
+## 📁 Folder Structure
+
+```bash
+student-portal-app/
+  app.json
+  package.json
+  App.js
+
+  src/
+    api/
+      client.js          # Axios instance (baseURL -> Spring Boot backend)
+
+    navigation/
+      AppNavigator.js    # Stack navigator (Login, Signup, StudentHome, TeacherHome, AdminHome)
+
+    screens/
+      LoginScreen.js
+      SignupScreen.js
+      StudentHomeScreen.js
+      TeacherHomeScreen.js
+      AdminHomeScreen.js
+
+    components/
+      ThemeToggle.js     # Light/Dark switch
+
+    store/
+      authSlice.js       # (optional) auth state, can be used later
+      index.js
+
+  assets/
+    # icons, splash images, etc.
+
 
 ## Get started
 
@@ -25,26 +105,85 @@ In the output, you'll find options to open the app in a
 
 You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
 
-## Get a fresh project
+# Student Portal App — Frontend (React Native + Expo)
 
-When you're ready, run:
+This is the **frontend** for the _Student Portal System_ built using **React Native**, **Expo** and **React Navigation**.  
+The same codebase runs on **web** (Expo Web) and can be extended to Android/iOS.
+
+The app connects to a **Spring Boot + JWT** backend and supports **role-based dashboards** for:
+
+- **Student**
+- **Teacher**
+- **Admin**
+
+---
+
+## ✨ Features
+
+- 🔐 **JWT Authentication**
+  - Login with email & password
+  - Signup with validations (email, mobile, duplicate checks – handled via backend)
+- 👤 **Role-based UI**
+  - **Student**: sees rank list & available courses  
+  - **Teacher**: assign/update student points  
+  - **Admin**: create & view courses
+- 🌗 **Light / Dark Theme Toggle**
+  - Global theme switch via React Navigation theme + custom `ThemeToggle` component
+- 📊 **Rank List**
+  - Students sorted by points
+- 📚 **Courses**
+  - Admin adds courses  
+  - Students can view all available courses
+- 🧩 Clean architecture with separate folders for:
+  - `screens`, `navigation`, `api`, `store`, `components`
+
+---
+
+## 🧱 Tech Stack
+
+- **React Native** (via Expo)
+- **Expo** (CLI, Web)
+- **React Navigation** (Native Stack)
+- **Axios** for API calls
+- **Redux Toolkit** (optional / ready for extension)
+- **JavaScript (ES6+)**
+
+Backend (separate repo):
+
+- **Spring Boot**
+- **H2 / SQL Database**
+- **Spring Security + JWT**
+
+---
+
+## 📁 Folder Structure
 
 ```bash
-npm run reset-project
-```
+student-portal-app/
+  app.json
+  package.json
+  App.js
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+  src/
+    api/
+      client.js          # Axios instance (baseURL -> Spring Boot backend)
 
-## Learn more
+    navigation/
+      AppNavigator.js    # Stack navigator (Login, Signup, StudentHome, TeacherHome, AdminHome)
 
-To learn more about developing your project with Expo, look at the following resources:
+    screens/
+      LoginScreen.js
+      SignupScreen.js
+      StudentHomeScreen.js
+      TeacherHomeScreen.js
+      AdminHomeScreen.js
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+    components/
+      ThemeToggle.js     # Light/Dark switch
 
-## Join the community
+    store/
+      authSlice.js       # (optional) auth state, can be used later
+      index.js
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+  assets/
+    # icons, splash images, etc.
